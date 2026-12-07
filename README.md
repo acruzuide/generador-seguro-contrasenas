@@ -14,10 +14,19 @@ Pide la longitud de la contraseña (de 4 a 20), pregunta si incluye mayúsculas,
 4. Responder las preguntas en pantalla con `s` o `n`.
 
 ## Archivos del repositorio
+
 - `generador_contrasenas.py` — código fuente del avance.
-- `Autonomo2.rap` — diagrama de flujo en Raptor con todo el proceso de la solución.
-- `videos/` — `video-1-diagrama-de-flujo.mp4` (máx. 5 min) y `video-2-avance-de-codificacion.mp4` (máx. 5 min).
-- `evidencias/` — capturas de las pruebas realizadas en Raptor y en Python.
+- `Autonomo2.rap` — diagrama de flujo en RAPTOR con todo el proceso de la solución.
+- `evidencias/` — capturas de las pruebas realizadas en RAPTOR y Python.
+
+## Videos de presentación
+
+Los videos se encuentran alojados en GitHub Releases debido al tamaño de los archivos originales.
+
+- [Video 1 — Presentación del proyecto y diagrama de flujo en RAPTOR](https://github.com/acruzuide/generador-seguro-contrasenas/releases/download/v0.1.0/video-1-diagrama-de-flujo.mp4)
+- [Video 2 — Avance de codificación y demostración funcional en Python](https://github.com/acruzuide/generador-seguro-contrasenas/releases/download/v0.1.0/video-2-avance-de-codificacion.mp4)
+
+[Consultar la publicación completa de los videos](https://github.com/acruzuide/generador-seguro-contrasenas/releases/tag/v0.1.0)
 
 ## Alcance de este avance
 Usa solo lo estudiado hasta ahora: variables y tipos de datos, condicionales `if/elif/else`, operadores lógicos `and/or/not`, bucles `while/for`, sangría, comentarios y entrada/salida. **No** usa listas, tuplas, diccionarios ni funciones propias: esos temas aún no se han visto y con ellos se hará la solución integral después, como indicó la profesora.
