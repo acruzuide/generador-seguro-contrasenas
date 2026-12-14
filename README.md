@@ -1,87 +1,77 @@
-# Generador seguro de contraseñas
+# Generador Seguro de Contraseñas
 
-Proyecto universitario — Aprendizaje Autónomo 2, Lógica de Programación.
-UIDE, Ingeniería en Sistemas de Información.
-Estudiante: Anthony Cruz T. · Profesora: Lilian Marlene Aman Ramos.
+**Proyecto Integrador:** El impacto de las nuevas tecnologías en la sociedad: desarrollo y proyección de soluciones informáticas.
 
-## Qué hace
-Pide la longitud de la contraseña (de 4 a 20), pregunta si incluye mayúsculas, minúsculas, números y símbolos, genera la contraseña y dice si es débil, media o fuerte. Pregunta si se quiere generar otra o salir.
+## Panorama general
 
-## Cómo ejecutarlo
-1. Tener Python instalado (se usó Python 3).
-2. Abrir la carpeta en Visual Studio Code.
-3. Ejecutar: `python generador_contrasenas.py` (en algunos equipos: `python3 generador_contrasenas.py`)
-4. Responder las preguntas en pantalla con `s` o `n`.
+- **Tema:** Seguridad digital en la vida cotidiana: generación de contraseñas seguras.
+- **Problemática que resuelve:** Las personas reutilizan claves cortas y predecibles (datos personales, patrones repetidos) porque crear contraseñas largas e impredecibles a mano es difícil. Eso facilita el acceso no autorizado a sus cuentas de banca, correo, redes sociales y plataformas educativas.
+- **Objetivo:** Desarrollar un sistema en Python que genere contraseñas seguras según la longitud y los tipos de caracteres que elija el usuario, clasifique su nivel de seguridad y registre el historial de la sesión.
+- **Objetivos cumplidos:** generación con aleatoriedad criptográfica (`secrets`), validación de entradas sin que el programa se caiga, respaldo automático si no se elige ningún tipo de carácter, clasificación débil/media/fuerte e historial de la sesión, integrando listas, tuplas, diccionarios y funciones.
+- **Versión de Python:** Python 3.15.2 (64 bits).
+- **Sistema operativo de desarrollo:** Windows.
+- **Entorno y herramientas:** Visual Studio Code para programar y probar; GitHub como versionador y repositorio público.
+- **Diagramas:** diagrama de flujo elaborado en Raptor (`Autonomo2.rap`, del avance) y diagramas finales de funcionalidad y arquitectura (`diagramas_funcionalidad_arquitectura.png`).
+
+## Integrantes
+
+- Anthony Cruz T. — Ingeniería en Sistemas de Información, UIDE
+- Asignatura: Lógica de Programación
+- Docente: Lilian Marlene Aman Ramos
+
+## Objetivo del sistema
+
+Crear contraseñas seguras e impredecibles según la longitud y los tipos de caracteres que el usuario elija, clasificar su nivel de seguridad y registrar el historial de la sesión, como respuesta a la reutilización de claves cortas y predecibles en la vida digital.
+
+## Descripción de funcionalidades
+
+- Longitud configurable de 4 a 20 caracteres, con validación de entradas (acepta solo enteros en el rango; si el usuario escribe letras o un número fuera de rango, solicita de nuevo sin caerse).
+- Selección de tipos de caracteres: mayúsculas, minúsculas, números y símbolos.
+- Respaldo automático: si no se elige ningún tipo, se usan solo minúsculas y se avisa al usuario.
+- Generación con aleatoriedad criptográfica mediante el módulo `secrets` de Python (no `random`).
+- Clasificación del nivel de seguridad: **débil** (longitud menor que 8 o un solo tipo), **fuerte** (longitud de 12 o más y los cuatro tipos) y **media** en los demás casos.
+- Generar otra contraseña o salir, con historial de la sesión al finalizar.
+- **Valor agregado — ventana gráfica con Tkinter** (`generador_contrasenas_gui.py`): la misma lógica en una ventana interactiva con campo de longitud, casillas para los tipos de caracteres, botón de generación, nivel de seguridad con color (rojo débil, amarillo media, verde fuerte) e historial visible. Tkinter es la librería nativa de Python para interfaces gráficas.
+
+## Integración de contenidos
+
+- Variables, tipos de datos, entrada y salida.
+- Estructuras condicionales (`if / elif / else`) y repetitivas (`while`, `for`).
+- Listas: grupos elegidos, pool de caracteres e historial.
+- Tuplas: conjuntos fijos de caracteres de cada grupo.
+- Diccionarios: `GRUPOS`, configuración elegida y registros del historial.
+- Funciones propias: `pedir_longitud()`, `preguntar_si_no()`, `pedir_configuracion()`, `construir_pool()`, `generar_contrasena()`, `clasificar_nivel()` y `main()`.
 
 ## Archivos del repositorio
 
-- `generador_contrasenas.py` — código fuente del avance.
-- `Autonomo2.rap` — diagrama de flujo en RAPTOR con todo el proceso de la solución.
-- `evidencias/` — capturas de las pruebas realizadas en RAPTOR y Python.
+- `generador_contrasenas.py` — código completo del proyecto (versión final integral, consola).
+- `generador_contrasenas_gui.py` — versión con ventana gráfica en Tkinter (valor agregado).
+- `diagramas_funcionalidad_arquitectura.png` — diagramas de flujo y de arquitectura del sistema.
+- `Documento_Proyecto_Integrador_Programacion_AnthonyCruz.docx` — documento del proyecto en Word (también en PDF).
+- `Proyecto_Integrador_Anthony_Cruz_FINAL.pptx` — presentación final en PowerPoint.
+- Evidencias y videos de presentación de las actividades autónomas.
 
-## Videos de presentación
+## Cómo ejecutarlo
 
-Los videos se encuentran alojados en GitHub Releases debido al tamaño de los archivos originales.
+```bash
+python generador_contrasenas.py
+python generador_contrasenas_gui.py
+```
 
-- [Video 1 — Presentación del proyecto y diagrama de flujo en RAPTOR](https://github.com/acruzuide/generador-seguro-contrasenas/releases/download/v0.1.0/video-1-diagrama-de-flujo.mp4)
-- [Video 2 — Avance de codificación y demostración funcional en Python](https://github.com/acruzuide/generador-seguro-contrasenas/releases/download/v0.1.0/video-2-avance-de-codificacion.mp4)
+## Software y aplicaciones utilizadas
 
-[Consultar la publicación completa de los videos](https://github.com/acruzuide/generador-seguro-contrasenas/releases/tag/v0.1.0)
+- **Python 3.15.2** — lenguaje de programación del sistema (módulo estándar `secrets` para la aleatoriedad criptográfica).
+- **Visual Studio Code** — entorno de desarrollo donde se escribió y probó el código.
+- **GitHub** — control de versiones y publicación del repositorio.
+- **Raptor** — diagrama de flujo del avance del proyecto.
 
-## Alcance de este avance
-Usa solo lo estudiado hasta ahora: variables y tipos de datos, condicionales `if/elif/else`, operadores lógicos `and/or/not`, bucles `while/for`, sangría, comentarios y entrada/salida. **No** usa listas, tuplas, diccionarios ni funciones propias: esos temas aún no se han visto y con ellos se hará la solución integral después, como indicó la profesora.
+## Complicaciones enfrentadas
 
-El rango de longitud de 4 a 20 caracteres es una decisión del alcance académico de este avance: 4 es el mínimo para que el ejercicio tenga sentido y 20 es el máximo que elegí, porque 32 me parecía demasiado. No es un estándar de seguridad.
+- **Validación de la longitud:** en el avance, si el usuario escribía letras el programa se caía con un error. En la versión final se resolvió validando la entrada antes de convertirla a entero, de modo que el programa solicita de nuevo sin interrumpirse.
+- **Aleatoriedad segura:** el módulo `random` no es adecuado para contraseñas. Se investigó y se adoptó el módulo `secrets`, diseñado para datos sensibles.
+- **Caso sin tipos elegidos:** si el usuario no seleccionaba ningún tipo de carácter, no había caracteres para generar. Se implementó un respaldo automático con minúsculas y un aviso claro.
+- **Integración de estructuras nuevas:** pasar del avance (variables, condicionales y bucles) a la solución integral exigió reorganizar el código en funciones y usar listas, tuplas y diccionarios sin romper las funcionalidades ya probadas.
 
-## Posición personal
-Elegí el generador seguro de contraseñas porque me interesa la ciberseguridad. Bajé la longitud máxima de 32 a 20 porque 32 caracteres me parecía demasiado. Quiero entender cada línea del código para poder explicarla en los videos, no solo que el programa funcione.
+## Fecha
 
-## Decisiones y alternativas
-- Se usa el módulo `secrets` y no `random`, porque `random` es para juegos y simulaciones y `secrets` está pensado para contraseñas y datos sensibles.
-- Si no se elige ningún tipo de carácter, el programa usa solo minúsculas y avisa, en vez de fallar o generar una contraseña vacía.
-- En Raptor la posición se calcula como `floor(random * length_of(pool)) + 1` porque Raptor numera los caracteres desde 1; en Python el código usa `secrets.randbelow(len(pool))` porque Python numera desde 0. La lógica es la misma: elegir una posición válida dentro del grupo de caracteres. La diferencia es que la función `random` de Raptor es aleatoriedad de simulación, mientras que `secrets` es aleatoriedad criptográficamente segura; por eso el programa final usa `secrets`.
-
-## Pruebas realizadas
-- Fuerte: longitud 15 con los 4 tipos en Raptor; longitud 13 con los 4 tipos en Python.
-- Media: longitud 10 con 2 tipos en Raptor y en Python.
-- Débil: longitud 6 en Raptor; longitud 7 en Python.
-- Respaldo: sin elegir ningún tipo, longitud 12 en Raptor y longitud 8 en Python; en ambos casos usa solo minúsculas y el nivel es débil.
-- Fuera de rango: en Raptor se probó 25; en Python se probaron 25, 3, 22 y 21. En todos los casos el programa muestra el mensaje de error y vuelve a preguntar sin cerrarse.
-
-## Evidencias
-Capturas de las pruebas, en Raptor y en Python.
-
-En Raptor:
-
-![Fuerte en Raptor: longitud 15, 4 tipos](evidencias/raptor-fuerte.jpg)
-
-![Media en Raptor: longitud 10, 2 tipos](evidencias/raptor-media.jpg)
-
-![Débil en Raptor: longitud 6](evidencias/raptor-debil.jpg)
-
-![Respaldo en Raptor: longitud 12, sin tipos](evidencias/raptor-respaldo.jpg)
-
-![Fuera de rango en Raptor: longitud 25](evidencias/raptor-fuera-de-rango.jpg)
-
-En Python:
-
-![Fuerte en Python: longitud 13, 4 tipos](evidencias/python-fuerte.jpg)
-
-![Media en Python: longitud 10, 2 tipos](evidencias/python-media.jpg)
-
-![Débil en Python: longitud 7, 2 tipos](evidencias/python-debil.jpg)
-
-![Respaldo en Python: longitud 8, sin tipos](evidencias/python-respaldo.jpg)
-
-![Fuera de rango en Python: 25, 3, 22 y 21](evidencias/python-fuera-de-rango.jpg)
-
-## Competencias aplicadas
-Variables y tipos de datos, condicionales `if/elif/else`, operadores lógicos `and/or/not`, bucles `while` y `for`, entrada y salida por consola, y comentarios en las partes importantes del código.
-
-## Limitaciones conocidas
-- Si se escribe algo que no es un número en la longitud, el programa se detiene con un error (la validación de ese caso queda para la siguiente etapa).
-- La contraseña generada no se guarda en ningún archivo.
-- La clasificación débil/media/fuerte es orientativa: depende solo de la longitud elegida y de cuántos tipos se eligieron, no analiza la contraseña generada en sí. Además, elegir los cuatro tipos no garantiza que cada tipo aparezca en cada contraseña, porque la elección de cada carácter es aleatoria.
-
-## Conclusiones
-El avance cumple las 5 funcionalidades: longitud de 4 a 20, elección de los cuatro tipos de caracteres, generación, nivel débil/media/fuerte y opción de generar otra o salir. El programa funciona en Python y en Raptor, con los tres niveles de seguridad probados y con la validación de la longitud comprobada. Queda pendiente la solución integral con listas, tuplas, diccionarios y funciones, y la validación de escribir una letra en la longitud.
+13 de diciembre de 2026
